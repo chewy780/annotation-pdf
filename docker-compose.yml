@@ -1,0 +1,20 @@
+version: "3.9"
+
+services:
+  analyzer:
+    build:
+      context: ./apps/analyzer
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+
+  ui:
+    build:
+      context: ./apps/ui
+    environment:
+      - NEXT_PUBLIC_ANALYZER_URL=http://analyzer:8000/api
+    ports:
+      - "3000:3000"
+    depends_on:
+      - analyzer

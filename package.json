@@ -1,0 +1,16 @@
+{
+  "name": "plans-estimate-monorepo",
+  "private": true,
+  "workspaces": [
+    "apps/ui"
+  ],
+  "scripts": {
+    "dev:ui": "npm --prefix apps/ui run dev",
+    "build:ui": "npm --prefix apps/ui run build",
+    "lint:ui": "npm --prefix apps/ui run lint",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "prettier": "^3.3.3"
+  }
+}

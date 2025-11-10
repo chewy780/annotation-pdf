@@ -1,0 +1,10 @@
+# Plans → Estimate Monorepo Guardrails
+
+- Maintain the mono-repo layout: `apps/analyzer` (Flask 3.0, Python 3.11) and `apps/ui` (Next.js 14, Tailwind, pdf-takeoff derived measurement UX). Keep shared utilities in `packages/` or `data/` when they benefit both services.
+- Backend (`/apps/analyzer`) must stay modular with clear services for geometry, OCR (engineering-drawing-extractor), PDF parsing (PDF-Extract-Kit utilities), estimation, exports, and future YOLOplan hooks. Do not drop the YOLO stubs—extend them when models arrive.
+- Preserve strong typing: prefer `pydantic` models + strict mypy in Python, and TypeScript everywhere in the UI.
+- Frontend (`/apps/ui`) should continue using the measurement canvas, scale calibration, and pricing editor patterns borrowed from pdf-takeoff. Keep measurement coordinates stored in feet post-calibration.
+- Always expose pricing JSON and BuildingConnected API key through configuration (UI + analyzer settings). New endpoints should honour these hooks.
+- Provide and update sample data / example project flow under `data/` or `examples/` so future agents/users can test without real client assets.
+- Honour Docker workflow (`docker-compose up`) for launching analyzer on :8000 and UI on :3000. Update Dockerfiles and compose config whenever dependencies change.
+- Document major changes in `README.md`, noting which upstream repo inspired each feature to keep the traceability chain intact.
