@@ -1,0 +1,45 @@
+{
+  "roomPolygons": [
+    {
+      "id": "room-101",
+      "polygon": {
+        "name": "Lobby",
+        "points": [
+          { "x": 120, "y": 80 },
+          { "x": 420, "y": 85 },
+          { "x": 430, "y": 260 },
+          { "x": 115, "y": 255 }
+        ]
+      },
+      "calibration": {
+        "pixelDistance": 240.0,
+        "referenceDistance": 20.0,
+        "referenceUnit": "ft"
+      }
+    }
+  ],
+  "covePolylines": [
+    {
+      "id": "cove-7",
+      "polyline": {
+        "name": "Perimeter Cove",
+        "points": [
+          { "x": 120, "y": 80 },
+          { "x": 420, "y": 85 },
+          { "x": 430, "y": 260 },
+          { "x": 115, "y": 255 },
+          { "x": 120, "y": 80 }
+        ]
+      },
+      "calibration": {
+        "pixelDistance": 240.0,
+        "referenceDistance": 20.0,
+        "referenceUnit": "ft"
+      }
+    }
+  ],
+  "metadata": {
+    "sheet": "A1.1",
+    "notes": "Sample payload for analyzer smoke tests"
+  }
+}
